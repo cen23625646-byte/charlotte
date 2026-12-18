@@ -1,0 +1,210 @@
+/* Interactive color/opacity feedback; transforms only without reduced motion */
+@utility transition-ui {
+	transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity;
+	transition-timing-function: var(--ease-standard);
+	transition-duration: var(--duration-fast);
+	@media (prefers-reduced-motion: no-preference) {
+		transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, transform, translate, scale, rotate;
+	}
+}
+
+/* Press feedback: one shrink scale, skipped for reduced motion */
+@utility press {
+	@media (prefers-reduced-motion: no-preference) {
+		&:active:not(:disabled) {
+			scale: 0.96;
+		}
+	}
+}
+
+/* Float panel open/close; visibility flips after the fade-out, instantly on open */
+@utility transition-panel {
+	transition-property: opacity, translate, visibility;
+	transition-timing-function: var(--ease-standard);
+	transition-duration: var(--duration-fast), var(--duration-fast), 0s;
+	transition-delay: 0s, 0s, var(--panel-hide-delay, 0s);
+}
+
+@utility card-base {
+	@apply rounded-(--radius-large) overflow-hidden bg-(--card-bg);
+}
+
+/* Hover plate: ::before fades and scales in behind the content */
+@utility expand-animation {
+	position: relative;
+	z-index: 0;
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: inherit;
+		background-color: var(--btn-plain-bg-hover);
+		opacity: 0;
+		transition-property: opacity, scale;
+		transition-duration: var(--duration-fast);
+		transition-timing-function: var(--ease-out);
+		@media (prefers-reduced-motion: no-preference) {
+			scale: 0.85;
+		}
+	}
+	@media (hover: hover) {
+		&:hover::before {
+			opacity: 1;
+			scale: 1;
+		}
+	}
+	&:active::before {
+		opacity: 1;
+		background-color: var(--btn-plain-bg-active);
+		scale: 1;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		&:active:not(:disabled)::before {
+			scale: 0.94;
+		}
+	}
+}
+
+@utility link {
+	@apply transition-ui rounded-md p-1 -m-1 expand-animation;
+}
+
+@utility link-lg {
+	@apply transition-ui rounded-md p-1.5 -m-1.5 expand-animation;
+}
+
+@utility float-panel {
+	@apply rounded-(--radius-large) overflow-hidden bg-(--float-panel-bg) transition-panel shadow-xl dark:shadow-none;
+}
+
+/* Compact floating menu: outer radius = item radius (--radius-lg) + padding (p-1.5), concentric with --spacing */
+@utility menu-panel {
+	@apply overflow-hidden bg-(--float-panel-bg) shadow-xl dark:shadow-none p-1.5 flex flex-col gap-0.5;
+	border-radius: calc(var(--radius-lg) + var(--spacing) * 1.5);
+}
+
+/* Hidden panels leave the tab order and accessibility tree */
+@utility float-panel-closed {
+	@apply opacity-0 pointer-events-none;
+	visibility: hidden;
+	--panel-hide-delay: var(--duration-fast);
+	@media (prefers-reduced-motion: no-preference) {
+		@apply -translate-y-1;
+	}
+}
+
+@utility search-panel {
+	& mark {
+		@apply bg-transparent text-(--primary-text);
+	}
+}
+
+@utility btn-card {
+	@apply transition-ui flex items-center justify-center bg-(--card-bg) hover:bg-(--btn-card-bg-hover)
+		active:bg-(--btn-card-bg-active);
+}
+
+@utility btn-card-disabled {
+	@apply text-30 cursor-not-allowed opacity-50;
+}
+
+@utility btn-plain {
+	@apply transition-ui relative flex items-center justify-center bg-none
+		text-75 hover:text-(--primary-text);
+	&:not(.scale-animation) {
+		@apply hover:bg-(--btn-plain-bg-hover) active:bg-(--btn-plain-bg-active);
+	}
+	&.scale-animation {
+		@apply expand-animation;
+		&.current-theme-btn {
+			@apply text-(--primary-text);
+			&::before {
+				opacity: 1;
+			}
+			&:not(:active)::before {
+				scale: 1;
+			}
+		}
+	}
+}
+
+/* Navbar icon button: touch target on mobile, unified control height on desktop, primary tint when expanded */
+@utility nav-icon-btn {
+	@apply transition-ui relative flex items-center justify-center bg-none
+		text-75 hover:text-(--primary-text) expand-animation rounded-lg h-12 w-12 md:h-nav-btn md:w-nav-btn;
+	&[aria-expanded="true"] {
+		@apply text-(--primary-text);
+	}
+}
+
+@utility btn-regular {
+	@apply transition-ui flex items-center justify-center bg-(--btn-regular-bg)
+		hover:bg-(--btn-regular-bg-hover) active:bg-(--btn-regular-bg-active) text-(--btn-content);
+	@apply dark:text-75;
+}
+
+@utility btn-regular-sm {
+	@apply transition-ui flex items-center justify-center bg-(--btn-regular-bg)
+		hover:bg-(--btn-regular-bg-hover) active:bg-(--btn-regular-bg-active) text-(--btn-content);
+	@apply px-1.5 py-0.5 rounded-(--radius-medium) font-medium;
+}
+
+@utility toc-hide {
+	@apply opacity-0 pointer-events-none;
+}
+
+@utility hide-scrollbar {
+	scrollbar-width: none;
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+@utility text-90 {
+	color: var(--fg-strong);
+}
+
+@utility text-75 {
+	color: var(--fg-body);
+}
+
+@utility text-50 {
+	color: var(--fg-muted);
+}
+
+@utility text-30 {
+	color: var(--fg-faint);
+}
+
+@utility meta-icon {
+	@apply w-8 h-8 rounded-md flex items-center justify-center mr-2;
+	background-color: var(--meta-icon-bg, var(--btn-regular-bg));
+	color: var(--meta-icon-fg, var(--btn-content));
+}
+
+/* Filled meta-icon; sets only the variables so it never fights meta-icon's own order */
+@utility meta-icon-accent {
+	--meta-icon-bg: var(--primary);
+	--meta-icon-fg: var(--deep-text);
+}
+
+/* Pinned post card: corner tint + soft inner glow. No hairline, which aliases at fractional DPR */
+@utility card-pinned {
+	background-image: linear-gradient(135deg, var(--pinned-tint), transparent 60%);
+	box-shadow: inset 0 0 16px var(--pinned-glow);
+	/* Forced colors drop the glow, so keep a system-color outline there */
+	@media (forced-colors: active) {
+		outline: 1px solid CanvasText;
+		outline-offset: -1px;
+	}
+}
+
+@utility navbar-with-opacity {
+	background-color: color-mix(in srgb, var(--card-bg) calc(var(--navbar-opacity) * 100%), transparent);
+}
+
+/* Icon size in --spacing units; icons are 1em tall and keep their own width ratio */
+@utility icon-* {
+	font-size: calc(var(--spacing) * --value(number));
+}

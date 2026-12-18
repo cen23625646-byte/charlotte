@@ -1,0 +1,87 @@
+---
+import { Icon } from "astro-icon/components";
+import { type NavBarLink } from "../../types/config";
+import { url } from "../../utils/url-utils";
+
+interface Props {
+	links: NavBarLink[];
+}
+
+const links = Astro.props.links;
+---
+<div id="nav-menu-panel" class="menu-panel transition-panel float-panel-closed absolute top-navbar-panel right-4">
+    {links.map((link) => {
+        const hasChildren = link.children && link.children.length > 0;
+
+        if (hasChildren) {
+            return (
+                <details name="nav-menu" class="nav-accordion group/acc">
+                    <summary class="group flex justify-between items-center py-2 px-3 rounded-lg gap-8 w-full cursor-pointer list-none select-none touch-manipulation hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)] transition-ui">
+                        <span class="transition-ui text-75 font-bold group-hover:text-[var(--primary-text)] group-active:text-[var(--primary-text)]">
+                            {link.name}
+                        </span>
+                        <Icon name="material-symbols:keyboard-arrow-down-rounded"
+                              class="motion-safe:transition-transform icon-5 text-(--primary-text) motion-safe:duration-200 group-open/acc:rotate-180"
+                        />
+                    </summary>
+                    <div class="pl-4 py-0.5 flex flex-col gap-0.5">
+                        {link.children!.map((child) => (
+                            <a href={child.external ? child.url : url(child.url)}
+                               class="group flex justify-between items-center py-2 px-3 rounded-lg gap-8 hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)] transition-ui"
+                               target={child.external ? "_blank" : null}
+                            >
+                                <div class="transition-ui text-50 font-medium group-hover:text-[var(--primary-text)] group-active:text-[var(--primary-text)]">
+                                    {child.name}
+                                </div>
+                                {child.external && <Icon name="fa6-solid:arrow-up-right-from-square"
+                                      class="icon-3 text-50"
+                                />}
+                            </a>
+                        ))}
+                    </div>
+                </details>
+            );
+        } else {
+            return (
+                <a href={link.external ? link.url : url(link.url)} class="group flex justify-between items-center py-2 px-3 rounded-lg gap-8 hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)] transition-ui"
+                   target={link.external ? "_blank" : null}
+                >
+                    <div class="transition-ui text-75 font-bold group-hover:text-[var(--primary-text)] group-active:text-[var(--primary-text)]">
+                        {link.name}
+                    </div>
+                    {!link.external && <Icon name="material-symbols:chevron-right-rounded"
+                          class="icon-5 text-(--primary-text)"
+                    />}
+                    {link.external && <Icon name="fa6-solid:arrow-up-right-from-square"
+                          class="icon-3 text-50"
+                    />}
+                </a>
+            );
+        }
+    })}
+</div>
+
+<style>
+	.nav-accordion summary::-webkit-details-marker {
+		display: none;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.nav-accordion {
+			interpolate-size: allow-keywords;
+		}
+		.nav-accordion::details-content {
+			block-size: 0;
+			opacity: 0;
+			overflow: clip;
+			transition:
+				block-size 200ms var(--ease-standard),
+				opacity 200ms var(--ease-standard),
+				content-visibility 200ms allow-discrete;
+		}
+		.nav-accordion[open]::details-content {
+			block-size: auto;
+			opacity: 1;
+		}
+	}
+</style>

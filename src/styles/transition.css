@@ -1,0 +1,142 @@
+/* Entrance on a fresh load and for swapped content ([data-enter]); skipped on history
+   restores and reduced motion. Backwards fill only, so no animation value lingers. */
+@layer components {
+	@keyframes fade-in-up {
+		from {
+			transform: translateY(calc(var(--spacing) * 8));
+			opacity: 0;
+		}
+	}
+	@keyframes fade-in-left {
+		from {
+			transform: translateX(calc(var(--spacing) * 8));
+			opacity: 0;
+		}
+	}
+	@keyframes fade-in-right {
+		from {
+			transform: translateX(calc(var(--spacing) * -8));
+			opacity: 0;
+		}
+	}
+
+	@keyframes banner-in {
+		from {
+			opacity: 0;
+			scale: 1.05;
+		}
+	}
+
+	/* Swapped content starts without the first-load delay */
+	[data-enter] {
+		--content-delay: 0ms;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		html:not([data-no-enter]) .onload-animation,
+		[data-enter] .onload-animation,
+		[data-enter] #toc {
+			animation: 300ms backwards fade-in-up;
+		}
+		html:not([data-no-enter]) #banner {
+			animation: 700ms var(--ease-standard) backwards banner-in;
+		}
+
+		/* List pages enter from the side they were paged towards */
+		html [data-enter="forwards"] .onload-animation {
+			animation-name: fade-in-left;
+		}
+		html [data-enter="backwards"] .onload-animation {
+			animation-name: fade-in-right;
+		}
+
+		/* While the frame slides smoothly over 700ms, new content swaps in solid with no translucent fade or card stagger */
+		[data-enter="fade"] :is(#content-wrapper, #toc),
+		#main-after[data-enter="fade"],
+		[data-enter="fade"] #content-wrapper .onload-animation,
+		#main-after[data-enter="fade"] .onload-animation,
+		[data-enter=""] #post-container > .onload-animation {
+			animation: none;
+		}
+
+		/* Directional pagination keeps horizontal exit fade; non-directional loads stay crisp */
+		html[data-leaving="forwards"] :is(#content-wrapper, .collapsible-toc-wrapper, #main-after, #toc),
+		html[data-leaving="backwards"] :is(#content-wrapper, .collapsible-toc-wrapper, #main-after, #toc) {
+			opacity: 0;
+			transition: opacity var(--duration-fast) var(--ease-standard);
+		}
+		html[data-leaving="forwards"] :is(#content-wrapper, #main-after) {
+			translate: calc(var(--spacing) * -8) 0;
+			transition-property: opacity, translate;
+		}
+		html[data-leaving="backwards"] :is(#content-wrapper, #main-after) {
+			translate: calc(var(--spacing) * 8) 0;
+			transition-property: opacity, translate;
+		}
+
+		/* Promote moving frame layers to the GPU compositor only while the FLIP transition runs */
+		html[data-frame-move] :is(#banner-wrapper, #banner, #main-grid, #sidebar-sticky) {
+			will-change: translate;
+		}
+		html[data-frame-move] .banner-text-overlay {
+			will-change: opacity;
+		}
+
+		/* Banner image and text follow the home/inner offset while navigating */
+		html[data-frame-move] :is(#banner, .banner-text-overlay) {
+			transition:
+				translate var(--duration-frame) var(--ease-standard),
+				opacity var(--duration-frame) var(--ease-standard),
+				visibility var(--duration-frame);
+		}
+	}
+
+	#sidebar {
+		animation-delay: 100ms;
+	}
+	#content-wrapper {
+		animation-delay: var(--content-delay);
+	}
+	.footer {
+		animation-delay: 250ms;
+	}
+	#banner-credit {
+		animation-delay: 400ms;
+	}
+
+	#post-container > :nth-child(1) { animation-delay: calc(var(--content-delay) + 0ms); }
+	#post-container > :nth-child(2) { animation-delay: calc(var(--content-delay) + 50ms); }
+	#post-container > :nth-child(3) { animation-delay: calc(var(--content-delay) + 100ms); }
+	#post-container > :nth-child(4) { animation-delay: calc(var(--content-delay) + 175ms); }
+	#post-container > :nth-child(5) { animation-delay: calc(var(--content-delay) + 250ms); }
+	#post-container > :nth-child(6) { animation-delay: calc(var(--content-delay) + 325ms); }
+
+	/* Top hairline progress bar shown only when a navigation takes longer than 120ms */
+	#nav-progress {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 2px;
+		z-index: 100;
+		pointer-events: none;
+		background: var(--primary);
+		transform-origin: left center;
+		transform: scaleX(0);
+		opacity: 0;
+	}
+	#nav-progress[data-state="loading"] {
+		opacity: 1;
+		transform: scaleX(0.78);
+		transition:
+			transform 1.8s cubic-bezier(0.1, 0.7, 0.2, 1),
+			opacity 120ms ease-out;
+	}
+	#nav-progress[data-state="done"] {
+		opacity: 0;
+		transform: scaleX(1);
+		transition:
+			transform 180ms ease-out,
+			opacity 220ms ease-out 120ms;
+	}
+}

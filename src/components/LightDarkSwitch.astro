@@ -1,0 +1,92 @@
+---
+import { AUTO_MODE, DARK_MODE, LIGHT_MODE } from "@constants/constants";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import { Icon } from "astro-icon/components";
+---
+
+<!-- z-50 makes the panel higher than other float panels -->
+<div class="theme-switch relative z-50">
+    <button
+        type="button"
+        aria-label={i18n(I18nKey.themeSwitch)}
+        class="nav-icon-btn"
+        id="scheme-switch"
+    >
+        <span class="theme-icon absolute block" data-mode={LIGHT_MODE}>
+            <Icon name="material-symbols:wb-sunny-outline-rounded" class="icon-5" />
+        </span>
+        <span class="theme-icon absolute block" data-mode={DARK_MODE}>
+            <Icon name="material-symbols:dark-mode-outline-rounded" class="icon-5" />
+        </span>
+        <span class="theme-icon absolute block" data-mode={AUTO_MODE}>
+            <Icon name="material-symbols:radio-button-partial-outline" class="icon-5" />
+        </span>
+    </button>
+
+    <div id="light-dark-panel" class="theme-panel transition-panel float-panel-closed hidden lg:block absolute top-full -right-2 pt-panel-bridge">
+        <div class="menu-panel" role="radiogroup" aria-label={i18n(I18nKey.themeSelect)}>
+            <button
+                type="button"
+                class="flex transition-ui whitespace-nowrap items-center !justify-start gap-2.5 w-full btn-plain scale-animation rounded-lg h-9 pl-2.5 pr-3 font-medium"
+                role="radio"
+                aria-checked="false"
+                data-theme-option={LIGHT_MODE}
+            >
+                <Icon name="material-symbols:wb-sunny-outline-rounded" class="icon-5" />
+                {i18n(I18nKey.lightMode)}
+            </button>
+            <button
+                type="button"
+                class="flex transition-ui whitespace-nowrap items-center !justify-start gap-2.5 w-full btn-plain scale-animation rounded-lg h-9 pl-2.5 pr-3 font-medium"
+                role="radio"
+                aria-checked="false"
+                data-theme-option={DARK_MODE}
+            >
+                <Icon name="material-symbols:dark-mode-outline-rounded" class="icon-5" />
+                {i18n(I18nKey.darkMode)}
+            </button>
+            <button
+                type="button"
+                class="flex transition-ui whitespace-nowrap items-center !justify-start gap-2.5 w-full btn-plain scale-animation rounded-lg h-9 pl-2.5 pr-3 font-medium"
+                role="radio"
+                aria-checked="false"
+                data-theme-option={AUTO_MODE}
+            >
+                <Icon name="material-symbols:radio-button-partial-outline" class="icon-5" />
+                {i18n(I18nKey.systemMode)}
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+.theme-icon {
+    opacity: 0;
+}
+
+:global(html[data-theme-mode="light"]) .theme-icon[data-mode="light"],
+:global(html[data-theme-mode="dark"]) .theme-icon[data-mode="dark"],
+:global(html[data-theme-mode="auto"]) .theme-icon[data-mode="auto"] {
+    opacity: 1;
+}
+
+@media (hover: hover) {
+    :global(#navbar-wrapper:not(.navbar-hidden)) .theme-switch:not([data-dismissed]):hover .theme-panel,
+    :global(#navbar-wrapper:not(.navbar-hidden)) .theme-switch:not([data-dismissed])[data-keep-open] .theme-panel {
+        opacity: 1;
+        translate: 0 0;
+        pointer-events: auto;
+        visibility: visible;
+        --panel-hide-delay: 0s;
+    }
+}
+
+:global(#navbar-wrapper:not(.navbar-hidden)) .theme-switch:not([data-dismissed]):has(:focus-visible) .theme-panel {
+    opacity: 1;
+    translate: 0 0;
+    pointer-events: auto;
+    visibility: visible;
+    --panel-hide-delay: 0s;
+}
+</style>

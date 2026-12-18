@@ -1,0 +1,51 @@
+---
+import { Icon } from "astro-icon/components";
+import pkg from "../../package.json" with { type: "json" };
+import { profileConfig, siteConfig } from "../config";
+import I18nKey from "../i18n/i18nKey";
+import { i18n } from "../i18n/translation";
+import { url } from "../utils/url-utils";
+
+const currentYear = new Date().getFullYear();
+const version = pkg.version;
+const uptimeUnits = JSON.stringify({
+	day: i18n(I18nKey.dayUnit),
+	day1: i18n(I18nKey.dayUnitSingular),
+	hour: i18n(I18nKey.hourUnit),
+	hour1: i18n(I18nKey.hourUnitSingular),
+	minute: i18n(I18nKey.minuteUnit),
+	minute1: i18n(I18nKey.minuteUnitSingular),
+	second: i18n(I18nKey.secondUnit),
+	second1: i18n(I18nKey.secondUnitSingular),
+});
+---
+
+<div class="border-t border-black/10 dark:border-white/15 my-10 border-dashed mx-32"></div>
+
+<div class="border-dashed border-[oklch(85%_0.01_var(--hue))] dark:border-white/15 rounded-2xl mb-12 flex flex-col items-center justify-center px-6">
+    <div class="text-50 text-meta text-center mb-2">
+        {i18n(I18nKey.websiteRuntimeText)} <span data-start={siteConfig.startDate} data-units={uptimeUnits} class="uptime-display transition-ui link text-[var(--primary-text)] font-medium">{i18n(I18nKey.loading)}</span>
+    </div>
+    <div class="text-50 text-meta text-center mb-2">
+        &copy; <span id="copyright-year">{currentYear}</span> {profileConfig.name}. {i18n(I18nKey.allRightsReserved)}<br>
+        {i18n(I18nKey.poweredBy)}{" "}
+        <a class="transition-ui link text-[var(--primary-text)] font-medium" target="_blank" href="https://astro.build">Astro</a> &{" "}
+        <a class="transition-ui link text-[var(--primary-text)] font-medium" target="_blank" href="https://github.com/ChuwuYo/Charlotte">Charlotte ver {version}</a>
+    </div>
+    <nav class="flex flex-wrap gap-2 justify-center items-center text-50 text-meta" aria-label={i18n(I18nKey.subscriptions)}>
+        <a class="btn-regular-sm" target="_blank" href={url('rss.xml')} aria-label="RSS">
+            <Icon name="material-symbols:rss-feed-rounded" class="inline-block align-middle" aria-hidden="true"/>
+            <span class="inline-block align-middle">RSS</span>
+        </a>
+        <span class="inline-block align-middle" aria-hidden="true">|</span>
+        <a class="btn-regular-sm" target="_blank" href={url('atom.xml')} aria-label="Atom">
+            <Icon name="fa6-solid:atom" class="inline-block align-middle" aria-hidden="true"/>
+            <span class="inline-block align-middle">Atom</span>
+        </a>
+        <span class="inline-block align-middle" aria-hidden="true">|</span>
+        <a class="btn-regular-sm" target="_blank" href={url('sitemap-index.xml')} aria-label="Sitemap">
+            <Icon name="material-symbols:map-rounded" class="inline-block align-middle" aria-hidden="true"/>
+            <span class="inline-block align-middle">Sitemap</span>
+        </a>
+    </nav>
+</div>

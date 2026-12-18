@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getPostUrlBySlug } from "@utils/url-utils";
+import { siteConfig } from "../config";
+import PostCard from "./PostCard.astro";
+
+const { page } = Astro.props;
+const firstCoverIndex = siteConfig.banner.enable
+	? -1
+	: page.data.findIndex((entry: CollectionEntry<"posts">) =>
+			Boolean(entry.data.image),
+		);
+
+let delay = 0;
+const interval = 50;
+---
+<div class="flex flex-col rounded-[var(--radius-large)] bg-[var(--card-bg)] py-1 md:py-0 md:bg-transparent md:gap-4 mb-4">
+    {page.data.map((entry: CollectionEntry<"posts">, index: number) => (
+        <PostCard
+                entry={entry}
+                index={index}
+                isLcp={index === firstCoverIndex}
+                title={entry.data.title}
+                isPinned={entry.data.isPinned}
+                tags={entry.data.tags}
+                category={entry.data.category}
+                published={entry.data.published}
+                updated={entry.data.updated}
+                url={getPostUrlBySlug(entry.id)}
+                image={entry.data.image}
+                description={entry.data.description}
+                class:list="onload-animation"
+                style={`animation-delay: calc(var(--content-delay) + ${delay++ * interval}ms);`}
+        ></PostCard>
+    ))}
+</div>

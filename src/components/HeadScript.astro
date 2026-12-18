@@ -1,0 +1,74 @@
+---
+import { ClientRouter } from "astro:transitions";
+import { siteConfig } from "@/config";
+
+const defaultTheme = siteConfig.defaultTheme;
+// Display settings hidden: stored hue and card background are ignored
+const fixedSettings = siteConfig.themeColor.fixed;
+---
+
+<ClientRouter />
+
+<!-- Classic blocking script: settings before first paint -->
+<script is:inline define:vars={{ defaultTheme, fixedSettings }}>
+	const root = document.documentElement;
+
+	// Read device media queries before mutating root styles
+	const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+	const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+
+	// Theme, hue and card background from storage; invalid values fall back
+	// as in setting-utils (getStoredTheme, getHue, getCardBgType)
+	function applySettings() {
+		let theme = localStorage.getItem("theme");
+		if (theme !== "light" && theme !== "dark" && theme !== "auto")
+			theme = defaultTheme;
+		const dark = theme === "dark" || (theme === "auto" && prefersDark);
+		root.classList.toggle("dark", dark);
+		root.dataset.themeMode = theme;
+		const hue = localStorage.getItem("hue") ?? "";
+		if (!fixedSettings && /^\d{1,3}$/.test(hue) && Number(hue) <= 360)
+			root.style.setProperty("--hue", hue);
+		root.style.setProperty(
+			"--card-bg",
+			!fixedSettings && localStorage.getItem("cardBgType") === "1"
+				? "var(--card-bg-themed)"
+				: "var(--card-bg-original)",
+		);
+	}
+	applySettings();
+
+	// Overlay page scrollbar with a mouse
+	if (finePointer) root.dataset.overlayScrollbar = "";
+
+	// No entrance replay when restoring from history
+	const navEntry = performance.getEntriesByType("navigation")[0];
+	if (navEntry && navEntry.type === "back_forward") root.dataset.noEnter = "";
+
+	// Reveal ImageWrapper images as soon as they decode (avoids waiting on main.ts for LCP)
+	function onImageSettle(e) {
+		const img = e.target;
+		if (!(img instanceof HTMLImageElement) || !img.classList.contains("image-content")) return;
+		const parent = img.parentElement;
+		const bar = parent?.querySelector(".loading-bar");
+		if (bar instanceof HTMLElement) {
+			bar.style.opacity = "0";
+			const inner = bar.firstElementChild;
+			if (inner instanceof HTMLElement) {
+				setTimeout(() => {
+					if (inner.isConnected) inner.style.animation = "none";
+				}, 500);
+			}
+		}
+		const err = parent?.querySelector(".error-icon");
+		if (e.type === "load") {
+			img.style.opacity = "1";
+			if (err instanceof HTMLElement) err.style.opacity = "0";
+		} else if (err instanceof HTMLElement) {
+			img.style.opacity = "0";
+			err.style.opacity = "1";
+		}
+	}
+	document.addEventListener("load", onImageSettle, true);
+	document.addEventListener("error", onImageSettle, true);
+</script>

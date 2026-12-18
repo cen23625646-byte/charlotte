@@ -1,0 +1,67 @@
+---
+import type { MarkdownHeading } from "astro";
+import { siteConfig } from "../../config";
+import { url } from "../../utils/url-utils";
+
+interface Props {
+	class?: string;
+	headings: MarkdownHeading[];
+}
+
+let { headings = [] } = Astro.props;
+
+let minDepth = 10;
+for (const heading of headings) {
+	minDepth = Math.min(minDepth, heading.depth);
+}
+
+const className = Astro.props.class;
+const isPostsRoute = Astro.url.pathname.startsWith(url("/posts/"));
+
+const removeTailingHash = (text: string) => {
+	let lastIndexOfHash = text.lastIndexOf("#");
+	if (lastIndexOfHash !== text.length - 1) {
+		return text;
+	}
+
+	return text.substring(0, lastIndexOfHash);
+};
+
+let heading1Count = 1;
+
+const maxLevel = siteConfig.toc.depth;
+---
+{isPostsRoute &&
+<table-of-contents class:list={[className, "group"]}>
+    {headings.filter((heading) => heading.depth < minDepth + maxLevel).map((heading) =>
+            <a href={`#${heading.slug}`} class="px-2 flex gap-2 items-center relative transition-ui w-full min-h-9 rounded-xl
+ active:bg-[var(--btn-plain-bg-active)] md:py-2 py-3">
+                <div class:list={["w-5 h-5 shrink-0 rounded-lg text-sm flex items-center justify-center font-bold",
+                    {
+                        "bg-[var(--toc-badge-bg)] text-[var(--btn-content)]": heading.depth == minDepth,
+                        "ml-4": heading.depth == minDepth + 1,
+                        "ml-8": heading.depth == minDepth + 2,
+                    }
+                ]}
+                >
+                    {heading.depth == minDepth && heading1Count++}
+                    {heading.depth == minDepth + 1 && <div class="w-2 h-2 rounded-[calc(var(--spacing)*0.75)] bg-[var(--toc-badge-bg)]"></div>}
+                    {heading.depth == minDepth + 2 && <div class="w-1.5 h-1.5 rounded-xs bg-black/5 dark:bg-white/10"></div>}
+                </div>
+                <div class:list={["text-sm", {
+                    "text-75": heading.depth < minDepth + 2,
+                    "text-50": heading.depth == minDepth + 2,
+                }]}>{removeTailingHash(heading.text)}</div>
+            </a>
+    )}
+    <div style="opacity: 0" class:list={[{'hidden': headings.length == 0}, "active-indicator -z-10 absolute top-0 bg-[var(--btn-plain-bg-hover)] left-0 right-0 rounded-xl transition-opacity motion-safe:transition-[translate,height,opacity] " +
+        "md:group-hover:bg-transparent border-2 border-[var(--btn-plain-bg-active)] md:group-hover:border-[var(--toc-btn-active)] border-dashed"]}></div>
+</table-of-contents>}
+
+<style>
+    @media (any-hover: hover) {
+        table-of-contents a:hover {
+            background-color: var(--btn-plain-bg-hover);
+        }
+    }
+</style>

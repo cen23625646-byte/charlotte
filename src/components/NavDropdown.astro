@@ -1,0 +1,71 @@
+---
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import { Icon } from "astro-icon/components";
+import { type NavBarLink } from "../types/config";
+import { url } from "../utils/url-utils";
+
+interface Props {
+	title: string;
+	items: NavBarLink[];
+	class?: string;
+}
+
+const { title, items, class: className } = Astro.props;
+// id 不能含空白，否则 aria-controls 失效
+const dropdownId = `dropdown-${title.trim().toLowerCase().replace(/\s+/g, "-")}`;
+---
+
+<div 
+    class={`relative z-50 ${className || ''}`} 
+    data-dropdown-container
+>
+    <button 
+        aria-label={`${title} ${i18n(I18nKey.menu)}`} 
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-controls={dropdownId}
+        class="relative btn-plain scale-animation rounded-lg h-12 md:h-nav-btn text-ui font-bold pl-5 pr-4 flex items-center gap-1 min-w-11"
+        data-dropdown-trigger
+    >
+        {title}
+        <Icon name="material-symbols:keyboard-arrow-down-rounded" class="icon-4 motion-safe:transition-transform" />
+    </button>
+
+    <div 
+        id={dropdownId}
+        role="menu"
+        class="absolute transition-panel float-panel-closed top-full left-0 min-w-full pt-panel-bridge"
+        data-dropdown-panel
+    >
+        <div class="menu-panel">
+            {items.map((item) => (
+                <a
+                    href={item.external ? item.url : url(item.url)}
+                    target={item.external ? "_blank" : null}
+                    role="menuitem"
+                    tabindex="-1"
+                    class="flex transition-ui whitespace-nowrap items-center !justify-start gap-3 w-full btn-plain scale-animation rounded-lg md:h-9 h-12 px-3 font-medium"
+                    data-dropdown-item
+                >
+                    <span>{item.name}</span>
+                    {item.external && (
+                        <Icon name="fa6-solid:arrow-up-right-from-square" class="icon-3.5 -translate-y-px ml-auto text-50" />
+                    )}
+                </a>
+            ))}
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Pinned open: primary text, no background, so it never reads as a second
+       hover; the chevron and panel already show it is open */
+    [data-dropdown-container].is-pinned [data-dropdown-trigger] {
+        color: var(--primary-text);
+    }
+    
+    [data-dropdown-container].is-open [data-dropdown-trigger] svg {
+        transform: rotate(180deg);
+    }
+</style>
