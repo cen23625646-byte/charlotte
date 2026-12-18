@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
+  <id>https://cen23625646-byte.github.io/charlotte/</id>
+  <title>初五的小窝</title>
+  <updated>2025-09-29T00:00:00.000Z</updated>
+  <subtitle>ChuwuYo的小窝, 这里有我的日常、思考以及一些开发分享, 欢迎你的到来</subtitle>
+  <generator uri="https://github.com/flcdrg/astrojs-atom" version="4.0.123">astrojs-atom</generator>
+  <link href="https://cen23625646-byte.github.io/charlotte/atom.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://cen23625646-byte.github.io/charlotte/" rel="alternate" type="text/html"/>
+  <entry>
+    <id>https://cen23625646-byte.github.io/charlotte/posts/2025-09-29/unveiling/</id>
+    <updated>2025-09-29T00:00:00.000Z</updated>
+    <title>序章</title>
+    <author>
+      <name>ChuwuYo</name>
+    </author>
+    <link href="https://cen23625646-byte.github.io/charlotte/posts/2025-09-29/unveiling/" rel="alternate"/>
+    <published>2025-09-29T00:00:00.000Z</published>
+    <summary>ChuwuYo 博客的第一个版本，使用 Charlotte 主题构建</summary>
+    <content type="html" xml:base="https://cen23625646-byte.github.io/charlotte/posts/2025-09-29/unveiling/">&lt;h1&gt;欢迎来到 Chuwu 的博客。&lt;/h1&gt;
+&lt;h2&gt;这个博客是使用 &lt;a href=&quot;https://astro.build/&quot;&gt;Astro&lt;/a&gt; 框架和基于 &lt;a href=&quot;https://github.com/saicaca/fuwari&quot;&gt;Fuwari&lt;/a&gt; 的 &lt;a href=&quot;https://github.com/ChuwuYo/Charlotte&quot;&gt;Charlotte主题&lt;/a&gt; 构建的。&lt;/h2&gt;
+&lt;p&gt;关于是否建立一个博客，其实我想了很久，最后还是说服了自己，希望这份热情能持续下去。&lt;/p&gt;
+&lt;h3&gt;不知道我们能走多久呢……&lt;/h3&gt;
+&lt;hr /&gt;
+&lt;p&gt;感谢以下项目与项目开发者们：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/saicaca/fuwari&quot;&gt;saicaca-Fuwari&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/xingpingcn/enhanced-FaaS-in-China&quot;&gt;enhanced-FaaS-in-China&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://vercel.cdn.yt-blog.top/&quot;&gt;Vercel CDN&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://cen23625646-byte.github.io/charlotte/posts/2018-10-30/charlotte-markdown/</id>
+    <updated>2018-10-30T00:00:00.000Z</updated>
+    <title>Charlotte-Markdown</title>
+    <author>
+      <name>ChuwuYo</name>
+    </author>
+    <link href="https://cen23625646-byte.github.io/charlotte/posts/2018-10-30/charlotte-markdown/" rel="alternate"/>
+    <published>2018-10-30T00:00:00.000Z</published>
+    <summary>Charlotte-Markdown 是 Charlotte 主题的 Markdown 语法说明文档</summary>
+    <content type="html" xml:base="https://cen23625646-byte.github.io/charlotte/posts/2018-10-30/charlotte-markdown/">&lt;h1&gt;Charlotte-Markdown 使用说明&lt;/h1&gt;
+&lt;blockquote&gt;
+&lt;p&gt;本文直接参考&lt;a href=&quot;https://github.com/saicaca/fuwari&quot;&gt;Fuwari&lt;/a&gt;的相关指南&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;s&gt;其实是为了防止未来的自己忘了该怎么写Post&lt;/s&gt;&lt;/p&gt;
+&lt;p&gt;封面： &lt;a href=&quot;https://www.pixiv.net/artworks/133535742&quot;&gt;Collector&lt;/a&gt; by &lt;a href=&quot;https://www.pixiv.net/users/2642047&quot;&gt;Ashima&lt;/a&gt;&lt;/p&gt;
+&lt;h1&gt;创建文章&lt;/h1&gt;
+&lt;h2&gt;文章元数据&lt;/h2&gt;
+&lt;pre&gt;&lt;code&gt;---
+title: Charlotte-Markdown
+published: 2018-10-30
+description: &apos;Charlotte-Markdown 是 Charlotte 主题的 Markdown 语法说明文档&apos;
+image: &apos;./Markdown.webp&apos;
+tags: [Charlotte, 公告, Markdown]
+category: &apos;公告&apos;
+draft: false 
+lang: &apos;&apos;
+---
+&lt;/code&gt;&lt;/pre&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;属性名&lt;/th&gt;
+&lt;th&gt;描述&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;title&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;文章标题&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;published&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;文章发表时间&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;description&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;文章简介。 会显示在主页上&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;image&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;文章封面图   1. 以 &lt;code&gt;http://&lt;/code&gt; or &lt;code&gt;https://&lt;/code&gt;开头: 使用网络图片   2. 以 &lt;code&gt;/&lt;/code&gt;: 开头来使用 &lt;code&gt;public&lt;/code&gt; 中的图片   3. 没有任何前缀：使用相对于Markdown文件的图片&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;tags&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;文章的标签&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;category&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;文章的分类&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;draft&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;true&lt;/code&gt;或者&lt;code&gt;false&lt;/code&gt;。是否为草稿。如果为&lt;code&gt;true&lt;/code&gt;，则不会显示在主页上。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2&gt;发布文章的存放位置&lt;/h2&gt;
+&lt;p&gt;你发布的文章应当在 &lt;code&gt;src/content/posts/&lt;/code&gt; 目录下. 你也可以创建一个子目录，用来存放文章和文章中的资源。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;src/content/posts/
+├── post-1.md
+└── post-2/
+    ├── cover.png
+    └── index.md
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h1&gt;Markdown 语法&lt;/h1&gt;
+&lt;h1&gt;这是一个 h1 标题&lt;/h1&gt;
+&lt;h2&gt;这是一个 h2 标题&lt;/h2&gt;
+&lt;h3&gt;这是一个 h3 标题&lt;/h3&gt;
+&lt;p&gt;段落之间用空行分隔。（或双空格+换行进行内部换行）&lt;/p&gt;
+&lt;p&gt;这是第二段 &lt;em&gt;斜体&lt;/em&gt;、&lt;strong&gt;粗体&lt;/strong&gt;和 &lt;code&gt;代码行&lt;/code&gt;。&lt;/p&gt;
+&lt;h1&gt;无序列表&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;这是一项&lt;/li&gt;
+&lt;li&gt;这是一项&lt;/li&gt;
+&lt;li&gt;这是另一项&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h1&gt;有序列表&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;第一项&lt;/li&gt;
+&lt;li&gt;第二项&lt;/li&gt;
+&lt;li&gt;第三项&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h1&gt;嵌套列表&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;首先有这两个对象&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;你&lt;/li&gt;
+&lt;li&gt;我&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;一定要记住&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;不能忘&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;找到我&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;说晚安&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h1&gt;链接和脚注&lt;/h1&gt;
+&lt;p&gt;这里有一个链接到 &lt;a href=&quot;http://bilibili.com&quot;&gt;一个网站&lt;/a&gt;、&lt;a href=&quot;example.md&quot;&gt;本地文档&lt;/a&gt; 和 &lt;a href=&quot;#%E8%BF%99%E6%98%AF%E4%B8%80%E4%B8%AA-h3-%E6%A0%87%E9%A2%98&quot;&gt;当前文档中的某个章节标题&lt;/a&gt;。这里有一个脚注&lt;a href=&quot;%E8%BF%99%E6%98%AF%E8%84%9A%E6%B3%A8%E7%9A%84%E7%A4%BA%E4%BE%8B%E5%86%85%E5%AE%B9%EF%BC%8C%E7%82%B9%E5%87%BB%E8%84%9A%E6%B3%A8%E5%BC%95%E7%94%A8%E4%BC%9A%E8%B7%B3%E8%BD%AC%E5%88%B0%E8%BF%99%E9%87%8C%E3%80%82%EF%BC%88%E6%98%BE%E7%A4%BA%E5%9C%A8Post%E6%9C%80%E5%90%8E%EF%BC%89&quot;&gt;^1&lt;/a&gt;。&lt;/p&gt;
+&lt;h1&gt;图片引用&lt;/h1&gt;
+&lt;h2&gt;Markdown 语法引入图片&lt;/h2&gt;
+&lt;p&gt;示例：&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;![头像图片](/favicon/icon_256.webp &quot;我的头像&quot;)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;img src=&quot;https://cen23625646-byte.github.io/charlotte/favicon/icon_256.webp&quot; alt=&quot;头像图片&quot; title=&quot;我的头像&quot; /&gt;&lt;/p&gt;
+&lt;h2&gt;HTML 标签引入图片&lt;/h2&gt;
+&lt;p&gt;示例：&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&amp;lt;img src=&quot;https://cen23625646-byte.github.io/charlotte/favicon/icon_256.webp&quot; alt=&quot;头像图片&quot; width=&quot;256&quot; height=&quot;256&quot; /&amp;gt;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&amp;lt;img src=&quot;https://cen23625646-byte.github.io/charlotte/favicon/icon_256.webp&quot; alt=&quot;头像图片&quot; width=&quot;256&quot; height=&quot;256&quot; /&amp;gt;&lt;/p&gt;
+&lt;h2&gt;路径说明&lt;/h2&gt;
+&lt;p&gt;图片路径有以下几种方式：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;网络图片&lt;/strong&gt;：以 &lt;code&gt;http://&lt;/code&gt; 或 &lt;code&gt;https://&lt;/code&gt; 开头&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;![网络图片](https://example.com/image.jpg)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;公共目录图片&lt;/strong&gt;：以 &lt;code&gt;/&lt;/code&gt; 开头，相对于 &lt;code&gt;public&lt;/code&gt; 目录&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;![公共图片](/favicon/icon_256.webp)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;相对路径图片&lt;/strong&gt;：相对于当前 Markdown 文件的位置&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;![相对图片](./images/photo.jpg)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h1&gt;数学公式&lt;/h1&gt;
+&lt;p&gt;行内数学公式是这样写的：$\omega = d\phi / dt$。&lt;/p&gt;
+&lt;p&gt;显示数学公式应该独占一行，用双美元符号包裹：&lt;/p&gt;
+&lt;p&gt;$$I = \int \rho R^{2} dV$$&lt;/p&gt;
+&lt;p&gt;$$
+\begin{equation*}
+\pi
+=3.1415926535
+;8979323846;2643383279;5028841971;\ldots
+\end{equation*}
+$$&lt;/p&gt;
+&lt;h1&gt;GitHub 仓库卡片&lt;/h1&gt;
+&lt;p&gt;你可以添加一个链接到 GitHub 仓库的卡片。仓库信息在构建时（&lt;code&gt;pnpm build&lt;/code&gt;）从 GitHub API 获取并写入 &lt;code&gt;src/data/github-cards.json&lt;/code&gt;，访客打开页面时不会再请求 API。获取失败时沿用上次保存的数据；从未获取过的仓库只显示名称。设置环境变量 &lt;code&gt;GITHUB_TOKEN&lt;/code&gt; 可避免构建机触发 API 限流。&lt;/p&gt;
+&lt;p&gt;::github{repo=&quot;ChuwuYo/Charlotte&quot;}&lt;/p&gt;
+&lt;p&gt;创建一个 Github 仓库卡片，只需在 Markdown 文件中添加一行 &lt;code&gt;::github{repo=&quot;&amp;lt;owner&amp;gt;/&amp;lt;repo&amp;gt;&quot;}&lt;/code&gt;。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;::github{repo=&quot;ChuwuYo/Charlotte&quot;}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h1&gt;警告&lt;/h1&gt;
+&lt;p&gt;支持这些类型的警告: &lt;code&gt;note&lt;/code&gt; &lt;code&gt;tip&lt;/code&gt; &lt;code&gt;important&lt;/code&gt; &lt;code&gt;warning&lt;/code&gt; &lt;code&gt;caution&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;:::note
+突出显示用户在浏览时也应考虑的信息。
+:::&lt;/p&gt;
+&lt;p&gt;:::tip
+可选的信息，以帮助用户更顺利地理解。
+:::&lt;/p&gt;
+&lt;p&gt;:::important
+用户完成任务所必需的关键信息。
+:::&lt;/p&gt;
+&lt;p&gt;:::warning
+关键内容，由于潜在风险需要用户立即关注。
+:::&lt;/p&gt;
+&lt;p&gt;:::caution
+行动的负面潜在后果。
+:::&lt;/p&gt;
+&lt;h2&gt;基本语法&lt;/h2&gt;
+&lt;pre&gt;&lt;code&gt;:::note
+突出显示用户在浏览时也应考虑的信息。
+:::
+
+:::tip
+可选的信息，以帮助用户更顺利地理解。
+:::
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2&gt;自定义标题&lt;/h2&gt;
+&lt;p&gt;警告的标题可以自定义。&lt;/p&gt;
+&lt;p&gt;:::note[自定义标题]
+这是一个带有自定义标题的提示。
+:::&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;:::note[自定义标题]
+这是一个带有自定义标题的提示。
+:::
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2&gt;GitHub 语法&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;[!TIP]
+同时也支持 &lt;a href=&quot;https://github.com/orgs/community/discussions/16925&quot;&gt;GitHub 语法&lt;/a&gt;。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;pre&gt;&lt;code&gt;&amp;gt; [!NOTE]
+&amp;gt; 也支持 GitHub 语法。
+
+&amp;gt; [!TIP]
+&amp;gt; 也支持 GitHub 语法。
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h1&gt;剧透内容&lt;/h1&gt;
+&lt;p&gt;你可以为文本添加剧透。文本也支持 &lt;strong&gt;Markdown&lt;/strong&gt; 语法。&lt;/p&gt;
+&lt;p&gt;内容 :spoiler[被隐藏起来了 &lt;strong&gt;哈哈&lt;/strong&gt;]！&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;内容 :spoiler[被隐藏起来了 **哈哈**]！
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h1&gt;视频卡片&lt;/h1&gt;
+&lt;p&gt;只需从 YouTube 或其他平台复制嵌入代码，然后将其粘贴到 markdown 文件中。&lt;/p&gt;
+&lt;h2&gt;YouTube&lt;/h2&gt;
+&lt;p&gt;只需从 YouTube 复制嵌入代码，然后粘贴到 Markdown 文件中即可。&lt;/p&gt;
+&lt;p&gt;&amp;lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;https://www.youtube.com/embed/1MsuXjTlCGE?si=KykaK5Bgvq1W1hXI&quot; title=&quot;YouTube video player&quot; frameborder=&quot;0&quot; allow=&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share&quot; referrerpolicy=&quot;strict-origin-when-cross-origin&quot; allowfullscreen&amp;gt;&amp;lt;/iframe&amp;gt;&lt;/p&gt;
+&lt;h1&gt;杂项&lt;/h1&gt;
+&lt;h2&gt;特殊符号&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;长破折号&lt;/strong&gt;：使用三个破折号 &lt;code&gt;---&lt;/code&gt; 表示长破折号（——）&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;范围符号&lt;/strong&gt;：使用两个破折号 &lt;code&gt;--&lt;/code&gt; 表示范围（例如，&quot;第 12—14 章&quot;）&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;省略号&lt;/strong&gt;：三个点 &lt;code&gt;...&lt;/code&gt; 将被转换为省略号（……）&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Unicode 支持&lt;/h2&gt;
+&lt;p&gt;支持 Unicode 字符，例如表情符号：☺ ★ ♥ ♦ ♣ ♠ ● ○ ◇ ◆ □ ■ △ ▲ ※ → ← ↑ ↓&lt;/p&gt;
+&lt;h2&gt;转义字符&lt;/h2&gt;
+&lt;p&gt;如果需要显示特殊字符的原样，可以使用反斜杠 &lt;code&gt;\&lt;/code&gt; 进行转义：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;\_&lt;/code&gt; 显示为 &lt;code&gt;_&lt;/code&gt;（而不是斜体）&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;\*&lt;/code&gt; 显示为 &lt;code&gt;*&lt;/code&gt;（而不是粗体）&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;\`` 显示为 `` &lt;/code&gt;（而不是代码）&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;缩进&lt;/h2&gt;
+&lt;p&gt;缩进始终保持为四个空格的距离，你也可以使用制表符（Tab）。&lt;/p&gt;
+&lt;h2&gt;行块&lt;/h2&gt;
+&lt;p&gt;| 第一行
+| 第二行
+| 第三行&lt;/p&gt;
+</content>
+  </entry>
+</feed>

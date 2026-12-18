@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cen23625646-byte.github.io/charlotte/sitemap-index.xml
